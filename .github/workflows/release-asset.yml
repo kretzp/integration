@@ -1,9 +1,9 @@
 name: Release-ZIP
 
-# HACS installs the integration from waermewacht.zip attached to each
-# release (hacs.json: zip_release), so GitHub counts the downloads. The ZIP
-# holds the files of custom_components/waermewacht at its root. On demand
-# for an existing tag, e.g. to repair or backfill a release.
+# Optional release ZIP for manual downloads. This fork configures HACS to
+# install directly from the repository archive, without a release asset.
+# The ZIP holds custom_components/waermewacht at its root. On demand for an
+# existing tag, e.g. to repair or backfill a release.
 
 on:
   release:

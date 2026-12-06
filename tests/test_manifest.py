@@ -42,7 +42,11 @@ def test_manifest_key_order() -> None:
 def test_hacs_json() -> None:
     hacs = load(ROOT / "hacs.json")
     assert hacs["name"] == manifest()["name"]
-    assert hacs["filename"] == f"{DOMAIN}.zip"
+    # This fork installs branches directly, without a release ZIP asset.
+    assert hacs.get("zip_release", False) is False
+    assert "filename" not in hacs
+    assert not hacs.get("hide_default_branch", False)
+    assert not hacs.get("content_in_root", False)
 
 
 def _keys(data: object, prefix: str = "") -> set[str]:

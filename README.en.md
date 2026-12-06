@@ -162,6 +162,12 @@ Or by hand:
 1. *Settings → Marketplace → Browse*, search for Wärmewacht and install it (before Home Assistant 2026.11: search for it in HACS and download it). Restart Home Assistant.
 2. *Settings → Devices & services → Add integration → Wärmewacht*.
 
+### Install this fork through HACS
+
+This fork ([kretzp/integration](https://github.com/kretzp/integration)) can be installed directly from the `main` branch. In HACS, open **⋮ → Custom repositories**, enter the repository URL and select **Integration**. Then open the fork and select `main` when downloading or redownloading it. If the interface does not offer the branch, use **Developer tools → Actions** to run `update.install` with this fork's HACS update entity and `version: main`. Then restart Home Assistant completely. Keep the existing Wärmewacht configuration under Devices & services.
+
+The fork downloads the integration folder from the repository archive; no release asset named `waermewacht.zip` is required. Use the update entity for **kretzp/integration**, not the original project. Redownload to obtain new commits on `main`. The integration's displayed version may remain unchanged.
+
 ## Setup
 
 1. **Name and source:** The name (default "Wärmepumpe") becomes the device name and the prefix of the entity IDs. As source you choose one of the heat pumps found (EMS-ESP, with the MQTT prefix if there are several; Bosch HomeCom with the gateway number) or *Manual*.

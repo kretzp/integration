@@ -162,6 +162,12 @@ Oder von Hand:
 1. *Einstellungen → Marketplace → Durchstöbern*, nach Wärmewacht suchen und installieren (vor Home Assistant 2026.11: in HACS suchen und herunterladen). Home Assistant neu starten.
 2. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Wärmewacht*.
 
+### Diesen Fork über HACS installieren
+
+Dieser Fork ([kretzp/integration](https://github.com/kretzp/integration)) lässt sich direkt vom Branch `main` installieren. In HACS unter **⋮ → Benutzerdefinierte Repositories** die Repository-URL eintragen und **Integration** wählen. Anschließend den Fork öffnen und beim Herunterladen bzw. erneuten Herunterladen `main` auswählen. Falls die Oberfläche den Branch nicht anbietet, unter **Entwicklerwerkzeuge → Aktionen** die Aktion `update.install` mit der HACS-Update-Entität dieses Forks und `version: main` ausführen. Danach Home Assistant vollständig neu starten. Die vorhandene Wärmewacht-Einrichtung unter Geräte & Dienste bleibt bestehen.
+
+Der Fork lädt den Integrationsordner aus dem Repository-Archiv; ein Release-Asset `waermewacht.zip` ist dafür nicht nötig. Maßgeblich ist die Update-Entität von **kretzp/integration**, nicht die des Originalprojekts. Neue Commits auf `main` erhältst du durch erneutes Herunterladen. Die Versionsanzeige der Integration kann dabei unverändert bleiben.
+
 ## Einrichtung
 
 1. **Name und Quelle:** Der Name (Vorgabe „Wärmepumpe“) wird Gerätename und Präfix der Entity-IDs. Als Quelle stehen die gefundenen Wärmepumpen zur Wahl (EMS-ESP, bei mehreren mit ihrem MQTT-Präfix; Bosch HomeCom mit der Gateway-Nummer) oder *Manuell*.
